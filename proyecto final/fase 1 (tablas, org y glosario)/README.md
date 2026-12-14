@@ -280,7 +280,7 @@ Los tres procesos de negocio se han modelado con **diagrams.net** y se han expor
 
 Cada día, al llegar a la cochera, el técnico de cocheras revisa los neumáticos y el combustible de cada vehículo y anota el resultado. Si algún vehículo tiene menos combustible del nivel mínimo, se avisa a Repsol, que lleva el camión de combustible, recarga los vehículos y avisa al técnico para que vuelva a revisarlos. Si algún neumático está en mal estado, se avisa a Michelin para que envíe los neumáticos necesarios y al mecánico para que acuda a la cochera; cuando han llegado los neumáticos, el mecánico los cambia y el técnico revisa el cambio.
 
-![BPMN Mantenimiento diario en cocheras](Archivos_Proyecto/BPMN_Mantenimiento_diario_cocheras.drawio.svg)
+<img width="1474" height="1814" alt="image" src="https://github.com/user-attachments/assets/e6b950c5-6315-46d9-97aa-d832dbf9032b" />
 
 ##### Ajuste diario de frecuencia de líneas
 
