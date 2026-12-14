@@ -1,0 +1,126 @@
+@startdot
+/* Organigrama FICTICIO de la AUTGC (Grupo Verde, INRE-UAL 2027). Autor: Marcos Sánchez García. v1.1, 10/12/2026.
+   Adaptado al diagrama de draw.io. Las áreas, departamentos y adscripciones son supuestos del grupo
+   (supuesto S7 para controladores y mecánicos). Incluye las entidades externas (con los conductores) y la leyenda.
+   Se renderiza con PlantUML (necesita Graphviz). Sin PlantUML: quitar @startdot/@enddot y usar  dot -Tpng  */
+digraph Organigrama {
+  graph [rankdir=TB, splines=false, nodesep=0.22, ranksep=0.22, pad=0.3, bgcolor=white,
+         fontname="Arial", labelloc=t, labeljust=c,
+         label=<<FONT POINT-SIZE="20"><B>Organigrama ficticio de la AUTGC</B></FONT><BR/><FONT POINT-SIZE="12" COLOR="#555555">Estructura elaborada por el Grupo Verde (INRE-UAL 2027): no refleja la organización real.</FONT><BR/> >];
+  node  [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, color="#B09500", fillcolor="#E3C800", fontcolor=black, margin="0.15,0.07"];
+  edge  [color="#2F4F6F", arrowhead=none, penwidth=1.2];
+
+  /* Nivel 0: AUTGC */
+  autgc [label="Autoridad Única del Transporte\nde Gran Canaria", fillcolor="#FFFF00", fontsize=18, group=g_autgc];
+
+  /* Nivel 1 (tamaño 16) */
+  dg [label="Dirección general", fontsize=16, height=0.6, group=g_autgc];
+  dt [label="Director del trabajo\n(supervisa el contrato del portal)", style="rounded,filled,dashed", fillcolor=white, color="#2F4F6F", fontsize=12, height=0.6];
+
+  /* Nivel 2: áreas (tamaño 14) */
+  a_sis [label="Area de Sistemas\nde Información", fontsize=14, group=g_a_sis];
+  a_pc  [label="Área de Planificación y\nComunicación", fontsize=14, group=g_a_pc];
+  a_exp [label="Área de Explotación", fontsize=14, group=g_a_exp];
+  a_com [label="Área Comercial y\nAtención al Viajero", fontsize=14, group=g_a_com];
+
+  /* Nivel 3: departamentos (tamaño 12) */
+  d_comu  [label="Dpto de Comunicación\ny Contenidos", group=g_d_comu];
+  d_plan  [label="Dpto de planificación\nde lineas", group=g_d_plan];
+  d_ctrl  [label="Dpto de Control de\nla Explotación", group=g_d_ctrl];
+  d_flota [label="Dpto de Flota y cocheras", group=g_d_flota];
+
+  /* Nivel 4: puestos (tamaño 12) */
+  node [fillcolor=white, color="#2F4F6F"];
+  r_super [label="Superadministrador\ndel portal", group=g_a_sis];
+  r_gc    [label="Gestores de contenidos\nRol A", group=g_d_comu];
+  r_gl    [label="Gestores/ técnicos\nde lineas Rol B", group=g_d_plan];
+  r_ctrl  [label="Controladores", group=g_d_ctrl];
+  r_tec   [label="Técnicos de cocheras", group=g_r_tec];
+  r_mec   [label="Mecánicos", group=g_r_mec];
+  r_venta [label="Personal de puntos de venta", group=g_a_com];
+
+  /* Puntos de unión de las líneas */
+  node [shape=point, width=0, height=0, style=invis];
+  p1 [group=g_a_sis]; p2 [group=g_a_pc]; p3 [group=g_autgc]; p4 [group=g_a_exp]; p5 [group=g_a_com];
+  p6 [group=g_d_comu]; p7 [group=g_a_pc]; p8 [group=g_d_plan];
+  p9 [group=g_d_ctrl]; p10 [group=g_a_exp]; p11 [group=g_d_flota];
+  p12 [group=g_r_tec]; p13 [group=g_d_flota]; p14 [group=g_r_mec];
+
+  /* Jerarquía */
+  autgc -> dg;
+  dg -> p3;
+  p1 -> a_sis;  p2 -> a_pc;  p4 -> a_exp;  p5 -> a_com;
+  p1 -> p2 -> p3 -> p4 -> p5;
+  a_sis -> r_super;
+  a_pc -> p7;
+  p6 -> d_comu;  p8 -> d_plan;
+  p6 -> p7 -> p8;
+  d_comu -> r_gc;
+  d_plan -> r_gl;
+  a_exp -> p10;
+  p9 -> d_ctrl;  p11 -> d_flota;
+  p9 -> p10 -> p11;
+  d_ctrl -> r_ctrl;
+  d_flota -> p13;
+  p12 -> r_tec;  p14 -> r_mec;
+  p12 -> p13 -> p14;
+  a_com -> r_venta;
+  /* El Director del trabajo solo se relaciona con la Dirección general */
+  dg -> dt [style=dashed, dir=both, arrowhead=normal, arrowtail=normal];
+
+  /* Niveles y orden de izquierda a derecha */
+  { rank=same; autgc; }
+  { rank=same; dg; dt; }
+  { rank=same; p1; p2; p3; p4; p5; }
+  { rank=same; a_sis; a_pc; a_exp; a_com; }
+  a_sis -> a_pc  [style=invis];
+  a_pc  -> a_exp [style=invis];
+  a_exp -> a_com [style=invis];
+  { rank=same; p6; p7; p8; p9; p10; p11; }
+  p8 -> p9 [style=invis];
+  { rank=same; d_comu; d_plan; d_ctrl; d_flota; }
+  d_comu -> d_plan [style=invis];
+  d_plan -> d_ctrl [style=invis];
+  d_ctrl -> d_flota [style=invis];
+  { rank=same; p12; p13; p14; }
+  { rank=same; r_super; r_gc; r_gl; r_ctrl; r_tec; r_mec; r_venta; }
+  r_super -> r_gc   [style=invis];
+  r_gc    -> r_gl   [style=invis];
+  r_gl    -> r_ctrl [style=invis];
+  r_ctrl  -> r_tec  [style=invis];
+  r_tec   -> r_mec  [style=invis];
+  r_mec   -> r_venta [style=invis];
+
+  /* Entidades externas que colaboran con la AUTGC (los conductores pertenecen a las empresas operadoras) */
+  subgraph cluster_ext {
+    label="Entidades externas que colaboran con la AUTGC"; fontname="Arial"; fontsize=12; fontcolor="#555555";
+    style="rounded,dashed"; color="#888888";
+    node [shape=box, style="filled,dashed", fillcolor="#F2F2F2", color="#777777", fontcolor="#333333", fontsize=12, width=0, height=0, margin="0.15,0.07"];
+    e_oper   [label="Empresas operadoras\n(transportistas)"];
+    r_cond   [label="Conductores", style="rounded,filled,dashed", fillcolor=white, color="#2F4F6F"];
+    e_repsol [label="Proveedor de combustible\n(Repsol)"];
+    e_mich   [label="Proveedor de neumáticos\n(Michelin)"];
+    e_pago   [label="Pasarela de pago"];
+    e_sms    [label="Proveedor de SMS"];
+    e_oper -> r_cond [color="#777777"];
+    { rank=same; e_oper; r_cond; e_repsol; e_mich; e_pago; e_sms; }
+    r_cond -> e_repsol -> e_mich -> e_pago -> e_sms [style=invis];
+  }
+
+  /* Leyenda */
+  leyenda [shape=plain, style="", label=<
+    <TABLE BORDER="1" COLOR="#888888" CELLBORDER="0" CELLSPACING="4" CELLPADDING="3">
+      <TR><TD COLSPAN="2" ALIGN="LEFT"><FONT POINT-SIZE="12"><B>Leyenda</B></FONT></TD></TR>
+      <TR><TD BGCOLOR="#E3C800" BORDER="1" COLOR="#B09500" STYLE="ROUNDED" WIDTH="28"> </TD><TD ALIGN="LEFT"><FONT POINT-SIZE="11">Unidad organizativa</FONT></TD></TR>
+      <TR><TD BGCOLOR="white" BORDER="1" COLOR="#2F4F6F" STYLE="ROUNDED" WIDTH="28"> </TD><TD ALIGN="LEFT"><FONT POINT-SIZE="11">Puesto (con su rol en el sistema)</FONT></TD></TR>
+      <TR><TD BGCOLOR="#F2F2F2" BORDER="1" COLOR="#777777" WIDTH="28"> </TD><TD ALIGN="LEFT"><FONT POINT-SIZE="11">Entidad externa</FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">&lt;- - -&gt;</FONT></TD><TD ALIGN="LEFT"><FONT POINT-SIZE="11">Supervisión del contrato</FONT></TD></TR>
+    </TABLE>>];
+
+  /* Colocar la leyenda y las entidades externas debajo del organigrama */
+  r_super -> leyenda [style=invis];
+  r_ctrl  -> e_oper  [style=invis];
+  r_venta -> e_sms   [style=invis];
+}
+
+@enddot
