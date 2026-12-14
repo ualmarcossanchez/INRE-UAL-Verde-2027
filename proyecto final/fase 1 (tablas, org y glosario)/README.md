@@ -1018,7 +1018,7 @@ El modelo tiene **103 casos de uso** y **15 actores**. Cada entidad que se gesti
 
 #### 4.2.2. Diagramas de casos de uso
 
-![Diagrama de casos de uso INRE](Archivos_Proyecto/DCU_INRE_final.svg)
+<img width="4250" height="6152" alt="image" src="https://github.com/user-attachments/assets/2f4ab05b-5251-42fa-ae4a-1c1d1e66333e" />
 
 #### 4.2.3. Lista general de casos de uso y actores del proyecto
 
