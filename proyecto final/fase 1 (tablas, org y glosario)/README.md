@@ -280,21 +280,19 @@ Los tres procesos de negocio se han modelado con **diagrams.net** y se han expor
 
 Cada día, al llegar a la cochera, el técnico de cocheras revisa los neumáticos y el combustible de cada vehículo y anota el resultado. Si algún vehículo tiene menos combustible del nivel mínimo, se avisa a Repsol, que lleva el camión de combustible, recarga los vehículos y avisa al técnico para que vuelva a revisarlos. Si algún neumático está en mal estado, se avisa a Michelin para que envíe los neumáticos necesarios y al mecánico para que acuda a la cochera; cuando han llegado los neumáticos, el mecánico los cambia y el técnico revisa el cambio.
 
-<img width="1474" height="1814" alt="image" src="https://github.com/user-attachments/assets/e6b950c5-6315-46d9-97aa-d832dbf9032b" />
+<img width="1474" height="1814" alt="image" src="https://github.com/user-attachments/assets/761c5738-204a-4192-97c9-3e3db9cb21ba" />
 
 ##### Ajuste diario de frecuencia de líneas
 
 Al final del día, los conductores cuentan los billetes físicos vendidos y los suben al sistema. El sistema los registra, obtiene las ventas online del día, calcula el total por línea y envía el resumen a los controladores. Para cada línea, si vende menos de x billetes, se reduce su frecuencia; si vende más de y billetes, se amplía su servicio (más autobuses y, si hace falta, más horario). El gestor de líneas recibe la decisión y actualiza los horarios.
 
-![BPMN Ajuste diario de frecuencia de líneas](Archivos_Proyecto/BPMN_Ajuste_Diario_Frecuencia_De_L%C3%ADneas.drawio.svg)
+<img width="1023" height="1282" alt="image" src="https://github.com/user-attachments/assets/397a48c0-07ab-43e4-aba4-02d4e6db658a" />
 
 ##### Gestión de incidencias
 
 Cuando un conductor identifica una incidencia o un accidente durante el servicio, anota la línea, el vehículo, el lugar y el tipo de incidencia y se lo comunica al sistema. El sistema la registra en la línea y el vehículo del día, la muestra en el mapa en tiempo real y se la notifica al gestor de líneas. El gestor la revisa: si impide prestar el servicio, marca la línea como cancelada y crea el aviso de cancelación; si no lo impide pero el retraso es de más de 4 minutos, crea un aviso de retraso; en otro caso, la incidencia solo queda registrada. El aviso se envía al sistema, que lo publica en el portal, marca la línea en el mapa y pide al proveedor de SMS que lo envíe a los teléfonos de las tarjetas de la línea.
 
-![BPMN Gestión de incidencias](Archivos_Proyecto/BPMN_Gestion_De_Incidencias.drawio.svg)
-
-El modelo editable está en [`BPMN_Gestion_De_Incidencias.drawio`](Archivos_Proyecto/BPMN_Gestion_De_Incidencias.drawio).
+<img width="2803" height="1053" alt="image" src="https://github.com/user-attachments/assets/52ce5d12-bddc-4682-a240-af01b15f120a" />
 
 #### 3.2.2. Sub-procesos
 
