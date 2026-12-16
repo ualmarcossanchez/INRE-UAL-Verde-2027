@@ -71,7 +71,7 @@ Los requisitos se han obtenido del pliego de condiciones técnicas, de la entrev
 
 ### 2.1. Organigrama
 
-![Organigrama ficticio de la AUTGC](Archivos_Proyecto/Organigrama.drawio.png)
+<img width="2339" height="1008" alt="image" src="https://github.com/user-attachments/assets/aed34875-f8c6-4961-881f-5afa5a60d2ee" />
 
 El profesor indicó que no tenemos datos reales de la empresa, así que el organigrama es **ficticio**. Supuestos tomados:
 
@@ -2862,7 +2862,7 @@ El modelo tiene **103 casos de uso** y **15 actores**. Cada entidad que se gesti
 
 Hay una tabla de requisitos de información por cada entidad del diagrama Entidad-Relación. Las fuentes se citan como *Pliego, pág. N* y *Entrevista, apdo. N*, y los casos de uso con su código (UC-001 a UC-103).
 
-![Diagrama Entidad-Relación](Archivos_Proyecto/Diagrama%20entidad-relacion.svg)
+<img width="2375" height="2420" alt="image" src="https://github.com/user-attachments/assets/068acac9-dbde-4db7-96d6-26a4d23f3665" />
 
 #### Índice de requisitos de información
 
